@@ -17,6 +17,8 @@ from esim_gateway.core.security import limiter, verify_api_key
 from esim_gateway.models.catalog import ErrorDetail, ErrorResponse
 from esim_gateway.providers.registry import clear_provider_cache
 
+import utils.transport
+import utils.session
 # Configure logging (set json_logs=True for production)
 configure_logging(json_logs=settings.env != "development", log_level="INFO")
 logger = get_logger(__name__)
@@ -57,7 +59,7 @@ app = FastAPI(
 
 # Add rate limiting
 app.state.limiter = limiter
-app.add_exception_handler(RateLimitExceeded, _rate_limit_exceeded_handler)
+app.add_exception_handler(RateLimitExceeded, _rate_limit_exceeded_handler)  # type: ignore[arg-type]
 
 
 @app.middleware("http")
